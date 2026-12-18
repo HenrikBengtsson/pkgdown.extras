@@ -1,5 +1,5 @@
 Package: pkgdown.extras
-Version: 0.0.0-9008
+Version: 0.0.0-9009
 Title: Enhancing the 'pkgdown' Package
 Imports:
     desc,

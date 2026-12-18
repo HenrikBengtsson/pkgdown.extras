@@ -132,6 +132,11 @@ assert_vignettes_recognized <- function(vignettes, dir = ".") {
     sub(".*VignetteEngine[{]([^}]*)[}].*", "\\1", hit[1], useBytes = TRUE)
   })
 
+  ## Ignore the 'R.rsp::dummy_Rnw' placeholder, e.g. vignettes/dummy.Rnw.
+  ## It exists only to make 'R CMD build' run vignettes/Makefile for
+  ## R (< 3.0.0); it is not a real vignette and has no pkgdown article
+  engines[engines %in% "R.rsp::dummy_Rnw"] <- NA_character_
+
   missed <- !is.na(engines) & !(basename(files) %in% basename(vignettes$docs))
   if (!any(missed)) return(invisible(vignettes))
 
